@@ -1,0 +1,105 @@
+﻿@model Web_Fashion.Models.RegisterViewModel
+@using System.Web.Optimization;
+
+@{
+    ViewBag.Title = "Đăng ký";
+}
+<link rel="stylesheet" type="text/css" href="~/Content/assets/styles/main_styles.css">
+
+<style>
+    .dangky {
+        margin-top: 160px;
+        max-width: 600px; /* Đặt chiều rộng tối đa để form không quá rộng */
+        padding: 20px;
+        background-color: #fff; /* Màu nền trắng */
+        border-radius: 8px; /* Bo góc cho phần bao bọc */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Thêm bóng đổ nhẹ */
+    }
+
+    .form-control {
+        width: 100%; /* Đảm bảo ô input sử dụng hết chiều rộng */
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 4px;
+    }
+
+    .btn-block {
+        width: 100%; /* Đảm bảo nút sử dụng hết chiều rộng */
+        margin-bottom: 10px;
+    }
+
+    .btn-primary, .btn-danger {
+        font-size: 1rem;
+        padding: 12px;
+        border-radius: 4px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .text-center p {
+        margin-top: 10px;
+    }
+</style>
+
+
+<div class="container dangky">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <h2 class="text-center" style="color: blue;">@ViewBag.Title</h2>
+
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                <hr />
+                @Html.ValidationSummary("", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.UserName, new { @class = "col-md-12 control-label" })
+                    <div class="col-md-12">
+                        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", placeholder = "Nhập tên tài khoản" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Password, new { @class = "col-md-12 control-label" })
+                    <div class="col-md-12">
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-12 control-label" })
+                    <div class="col-md-12">
+                        @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "Nhập lại mật khẩu" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-12 text-center">
+                        <input type="submit" class="btn btn-primary btn-block" style="cursor: pointer" value="Đăng ký" />
+                    </div>
+                </div>
+            }
+
+            <hr />
+            <div class="text-center">
+                <p>Đã có tài khoản? @Html.ActionLink("Đăng nhập", "Login")</p>
+            </div>
+
+            <div class="text-center mt-4">
+                <p>Hoặc đăng ký với</p>
+                <a href="#" class="btn btn-danger btn-block mb-2">Đăng ký với Google</a>
+                <a href="#" class="btn btn-primary btn-block mb-2">Đăng ký với Facebook</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1e6f1bd26c754f73a3618cb5fa1e2ec2" Name="Diagram1" ZoomLevel="50">
+        <EntityTypeShape EntityType="Models.Adv" Width="1.5" PointX="9.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Category" Width="1.5" PointX="10" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Contact" Width="1.5" PointX="11.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.News" Width="1.5" PointX="7.875" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Order" Width="1.5" PointX="3" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.OrderDetail" Width="1.5" PointX="5.25" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Post" Width="1.5" PointX="13.125" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Product" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.ProductCategory" Width="1.5" PointX="0.75" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.ProductImage" Width="1.5" PointX="5.25" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Role" Width="1.5" PointX="7.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Statistic" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.Subscribe" Width="1.5" PointX="9.875" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.sysdiagram" Width="1.5" PointX="12.25" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.SystemSetting" Width="1.5" PointX="0.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.UserRolesMapping" Width="1.5" PointX="10" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Models.User" Width="1.5" PointX="7.75" PointY="5" IsExpanded="true" />
+        <AssociationConnector Association="Models.FK_dbo_News_dbo_Category_CategoryId" ManuallyRouted="false" />
+        <AssociationConnector Association="Models.FK_dbo_Post_dbo_Category_CategoryId" ManuallyRouted="false" />
+        <AssociationConnector Association="Models.FK_dbo_OrderDetail_dbo_Order_OrderId" ManuallyRouted="false" />
+        <AssociationConnector Association="Models.FK_dbo_OrderDetail_dbo_Product_ProductId" ManuallyRouted="false" />
+        <AssociationConnector Association="Models.FK_dbo_Product_dbo_ProductCategory_ProductCategoryId" ManuallyRouted="false" />
+        <AssociationConnector Association="Models.FK_dbo_ProductImage_dbo_Product_ProductId" ManuallyRouted="false" />
+        <AssociationConnector Association="Models.FK__UserRoles__RoleI__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="Models.FK__UserRoles__UserI__66603565" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

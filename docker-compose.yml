@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Web_Fashion/Dockerfile
+    container_name: web_fashion_project
+    ports:
+      - "8080:80"
+    environment:
+      SQLSERVER_HOST: "host.docker.internal"
+      SQLSERVER_PORT: "1433"
+      SQLSERVER_USER: "sa"
+      SQLSERVER_PASSWORD: "12345678"
+    extra_hosts:
+      - "host.docker.internal:192.168.16.1"
